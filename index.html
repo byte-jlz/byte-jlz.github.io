@@ -46,7 +46,11 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
 .diagram{background:var(--bg);border-radius:10px;padding:18px}
 .diagram svg{width:100%;height:auto;display:block}
-.diagram figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+.diagram figcaption{font-size:14px;line-height:1.5;color:var(--mute);margin-top:14px;padding:14px 4px 0;border-top:1px solid var(--line)}
+.diagram figcaption b{display:block;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:2px}
+.diagram figcaption a{color:var(--ink);font-weight:500;white-space:nowrap}
+.diagram figcaption a::after{content:" \2192"}
+.diagram figcaption a:hover{color:var(--red)}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 .dot{animation:run 3.2s linear infinite}@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
 </style>
@@ -60,7 +64,7 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 <div class="btns"><a class="btn" href="#work">See projects</a><a class="btn alt" href="https://github.com/byte-jlz">GitHub: byte-jlz</a></div>
 </div>
 <figure class="diagram" style="margin:0">
-<svg viewBox="0 0 560 360" role="img" aria-label="Medi-Kiosk data path: sensors to Raspberry Pi to MQTT broker to FastAPI server to web and mobile apps">
+<svg viewBox="0 0 560 304" role="img" aria-label="Medi-Kiosk data path: sensors to Raspberry Pi to MQTT broker to FastAPI server to web and mobile apps">
 <defs><style>.b{fill:var(--card);stroke:var(--ink);stroke-width:2}.t{font:600 14px Inter,system-ui,sans-serif;fill:var(--ink)}.s{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}.w{stroke:var(--ink);stroke-width:2;fill:none}</style></defs>
 <g><rect class="b" x="14" y="20" width="150" height="148" rx="8"/><text class="t" x="28" y="44">Sensors</text>
 <text class="s" x="28" y="68">VL53L0X · height</text><text class="s" x="28" y="88">HX711 · weight</text><text class="s" x="28" y="108">MAX30102 · SpO2/HR</text><text class="s" x="28" y="128">MLX90614 · temp</text><text class="s" x="28" y="148">BP monitor + OpenCV</text></g>
@@ -71,9 +75,8 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 <path class="w" d="M164 94H214M346 94H396M471 136V214M396 252H346"/>
 <path id="p" d="M164 94H214M346 94H396M471 136V214M396 252H346" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 10"/>
 <circle class="dot" r="6" fill="var(--red)" style="offset-path:path('M164 94H396V252H346')"/>
-<text class="s" x="14" y="330">Medi-Kiosk: a reading travels from sensor to clinic screen.</text>
 </svg>
-<figcaption>The system I designed as System Analyst on a five-person team.</figcaption>
+<figcaption><b>Medi-Kiosk system architecture</b>How a patient's reading travels from the kiosk sensors to the clinic screen. I designed this system as System Analyst on a five-person team. <a href="#work">See the project</a></figcaption>
 </figure>
 </div></header>
 
