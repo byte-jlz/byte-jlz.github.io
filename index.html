@@ -66,6 +66,7 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 <figure class="diagram" style="margin:0">
 <svg viewBox="0 0 560 304" role="img" aria-label="Medi-Kiosk data path: sensors to Raspberry Pi to MQTT broker to FastAPI server to web and mobile apps">
 <defs><style>.b{fill:var(--card);stroke:var(--ink);stroke-width:2}.t{font:600 14px Inter,system-ui,sans-serif;fill:var(--ink)}.s{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}.w{stroke:var(--ink);stroke-width:2;fill:none}</style></defs>
+<circle class="dot" r="6" fill="var(--red)" style="offset-path:path('M120 94H471V252H300')"/>
 <g><rect class="b" x="14" y="20" width="150" height="148" rx="8"/><text class="t" x="28" y="44">Sensors</text>
 <text class="s" x="28" y="68">VL53L0X · height</text><text class="s" x="28" y="88">HX711 · weight</text><text class="s" x="28" y="108">MAX30102 · SpO2/HR</text><text class="s" x="28" y="128">MLX90614 · temp</text><text class="s" x="28" y="148">BP monitor + OpenCV</text></g>
 <g><rect class="b" x="214" y="52" width="132" height="84" rx="8"/><text class="t" x="228" y="80">Raspberry Pi 4B</text><text class="s" x="228" y="102">edge ML urgency</text><text class="s" x="228" y="120">priority outbox</text></g>
@@ -73,9 +74,7 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 <g><rect class="b" x="396" y="214" width="150" height="76" rx="8"/><text class="t" x="410" y="242">FastAPI server</text><text class="s" x="410" y="264">MongoDB · Render</text></g>
 <g><rect class="b" x="140" y="214" width="206" height="76" rx="8"/><text class="t" x="154" y="242">Staff console + patient app</text><text class="s" x="154" y="264">React/Vite · QR login · roles</text></g>
 <path class="w" d="M164 94H214M346 94H396M471 136V214M396 252H346"/>
-<path id="p" d="M164 94H214M346 94H396M471 136V214M396 252H346" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 10"/>
-<circle class="dot" r="6" fill="var(--red)" style="offset-path:path('M164 94H396V252H346')"/>
-</svg>
+<path id="p" d="M164 94H214M346 94H396M471 136V214M396 252H346" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 10"/></svg>
 <figcaption><b>Medi-Kiosk system architecture</b>How a patient's reading travels from the kiosk sensors to the clinic screen. I designed this system as System Analyst on a five-person team. <a href="#work">See the project</a></figcaption>
 </figure>
 </div></header>
