@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Julz Christian J. Plaza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#22272c);--ink:light-dark(#000,#f2f4f5);--mute:light-dark(#4a5258,#a3acb3);--line:light-dark(#b9c1c8,#363d44);--red:#e8251a;--card:light-dark(#eef1f3,#1d2125)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.05;margin:0;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4vw,44px)}h3{font-size:21px;line-height:1.2}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:72px 0}p{margin:0 0 12px;max-width:68ch}.mute{color:var(--mute)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px;margin-right:auto;white-space:nowrap}
+nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-space:nowrap}nav .scroll a{text-decoration:none;padding:10px 0}nav .scroll a:hover{color:var(--red)}
+@media(max-width:700px){nav b{display:none}}
+</style>
+<nav><div class="wrap"><b>Julz Plaza</b><div class="scroll"><a href="#work">Projects</a><a href="#labs">Security labs</a><a href="#sysadmin">Sysadmin</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+.hero{background:var(--panel);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero .role{font-size:clamp(18px,2vw,22px);margin:18px 0 14px;font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}.tags span{border:1px solid var(--ink);padding:4px 12px;border-radius:99px;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;border-radius:6px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.diagram{background:var(--bg);border-radius:10px;padding:18px}
+.diagram svg{width:100%;height:auto;display:block}
+.diagram figcaption{font-size:13px;color:var(--mute);margin-top:8px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+.dot{animation:run 3.2s linear infinite}@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<h1>Julz Christian J. Plaza</h1>
+<p class="role">IT developer based in Cagayan de Oro, Philippines. I build IoT hardware, ship mobile apps, and test how things break.</p>
+<p class="mute">I like work that crosses layers: wiring a sensor, writing the driver, sending the data over MQTT, and then checking whether someone else could read it on the way. I'm aiming for a career in network engineering, IoT, mobile development or systems architecture.</p>
+<div class="tags"><span>IoT &amp; embedded</span><span>Raspberry Pi / ESP32</span><span>React · FastAPI</span><span>Expo · Supabase</span><span>Kali · Wireshark</span><span>Windows Server</span></div>
+<div class="btns"><a class="btn" href="#work">See projects</a><a class="btn alt" href="https://github.com/byte-jlz">GitHub: byte-jlz</a></div>
+</div>
+<figure class="diagram" style="margin:0">
+<svg viewBox="0 0 560 360" role="img" aria-label="Medi-Kiosk data path: sensors to Raspberry Pi to MQTT broker to FastAPI server to web and mobile apps">
+<defs><style>.b{fill:var(--card);stroke:var(--ink);stroke-width:2}.t{font:600 14px Inter,system-ui,sans-serif;fill:var(--ink)}.s{font:12px Inter,system-ui,sans-serif;fill:var(--mute)}.w{stroke:var(--ink);stroke-width:2;fill:none}</style></defs>
+<g><rect class="b" x="14" y="20" width="150" height="148" rx="8"/><text class="t" x="28" y="44">Sensors</text>
+<text class="s" x="28" y="68">VL53L0X · height</text><text class="s" x="28" y="88">HX711 · weight</text><text class="s" x="28" y="108">MAX30102 · SpO2/HR</text><text class="s" x="28" y="128">MLX90614 · temp</text><text class="s" x="28" y="148">BP monitor + OpenCV</text></g>
+<g><rect class="b" x="214" y="52" width="132" height="84" rx="8"/><text class="t" x="228" y="80">Raspberry Pi 4B</text><text class="s" x="228" y="102">edge ML urgency</text><text class="s" x="228" y="120">priority outbox</text></g>
+<g><rect class="b" x="396" y="52" width="150" height="84" rx="8" style="stroke:var(--red)"/><text class="t" x="410" y="80">MQTT broker</text><text class="s" x="410" y="102">TLS · EMQX Cloud</text><text class="s" x="410" y="120">Mosquitto (local)</text></g>
+<g><rect class="b" x="396" y="214" width="150" height="76" rx="8"/><text class="t" x="410" y="242">FastAPI server</text><text class="s" x="410" y="264">MongoDB · Render</text></g>
+<g><rect class="b" x="140" y="214" width="206" height="76" rx="8"/><text class="t" x="154" y="242">Staff console + patient app</text><text class="s" x="154" y="264">React/Vite · QR login · roles</text></g>
+<path class="w" d="M164 94H214M346 94H396M471 136V214M396 252H346"/>
+<path id="p" d="M164 94H214M346 94H396M471 136V214M396 252H346" fill="none" stroke="var(--red)" stroke-width="3" stroke-dasharray="6 10"/>
+<circle class="dot" r="6" fill="var(--red)" style="offset-path:path('M164 94H396V252H346')"/>
+<text class="s" x="14" y="330">Medi-Kiosk: a reading travels from sensor to clinic screen.</text>
+</svg>
+<figcaption>The system I designed as System Analyst on a five-person team.</figcaption>
+</figure>
+</div></header>
+
+<style>
+.feat{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:40px;margin-top:36px}
+[data-g=mk]{margin-top:32px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.feat .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start}
+.stat{background:var(--panel);padding:16px;border-radius:8px}.stat b{display:block;font:700 30px/1.1 "Inter Tight",Inter,system-ui,sans-serif;color:var(--red)}.stat span{font-size:14px}
+.pill{display:inline-block;font-size:13px;font-weight:600;background:var(--red);color:#fff;padding:3px 10px;border-radius:4px;margin-bottom:12px}
+ul.did{padding-left:20px;margin:10px 0 0}ul.did li{margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;margin-top:40px}
+.gal{margin-top:22px}.gal .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.gal .hd small{color:var(--mute);font-size:14px;margin-right:auto}
+.gal .nav{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer}
+.strip{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.strip figure{flex:none;margin:0;scroll-snap-align:start;width:min(46vw,210px)}
+.strip figure.w{width:min(84vw,520px)}
+.strip button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);cursor:zoom-in}
+.strip figure:not(.w) button{border:6px solid #111;border-radius:22px}
+.strip img{display:block;width:100%;height:auto;max-height:400px;object-fit:contain}
+.strip{align-items:flex-start}
+.strip figcaption{font-size:13px;color:var(--mute);margin-top:6px;line-height:1.35}
+.case{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:36px;padding:44px 0;border-bottom:1px solid var(--line)}
+.case:last-child{border-bottom:0}.case h3{font-size:26px}.case .stack{font-size:14px;color:var(--mute);margin-top:12px}
+.case .gal{margin-top:0}pre.code{background:#16191c;color:#e6e9eb;padding:16px;border-radius:10px;font:12.5px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:6px 0 0;max-height:420px}
+.note{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:900px){.case{grid-template-columns:1fr;gap:16px}}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog img{display:block;max-width:96vw;max-height:84vh;border-radius:10px}dialog p{color:#fff;margin:10px 0 0;font-size:15px}
+dialog .x{position:fixed;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:#000;font-size:22px;cursor:pointer}
+.proj{background:var(--card);border-top:4px solid var(--ink);padding:22px;display:flex;flex-direction:column;gap:10px}
+.proj .stack{font-size:14px;color:var(--mute);margin-top:auto}
+@media(max-width:860px){.feat{grid-template-columns:1fr}}
+</style>
+<section id="work"><div class="wrap">
+<h2>Projects</h2>
+<div class="feat">
+<div>
+<span class="pill">Featured · completed Nov 2026</span>
+<h3 style="font-size:28px">Medi-Kiosk: IoT vital signs kiosk with ML priority transmission</h3>
+<p style="margin-top:14px">A self-service health kiosk that measures height, weight, SpO2, heart rate, respiratory rate, temperature and blood pressure, then classifies urgency on the device and sends high-priority readings first. It was field-tested at the Barangay Canitoan Health Center and a medical clinic, and the full system was presented and approved on Nov 28, 2026.</p>
+<p class="mute">My role: System Analyst and lead hardware developer.</p>
+<ul class="did">
+<li>Got four I2C sensors sharing one bus on the Pi: fixed 1.8V/5V wiring faults, clone-board quirks in the MAX30102 driver, and clock-stretching with retry loops instead of slowing the whole bus.</li>
+<li>Automated blood pressure: the Pi presses the monitor's START button over GPIO and a webcam reads the SYS/DIA/PUL digits with OpenCV.</li>
+<li>Derived respiratory rate from the existing PPG signal instead of adding hardware.</li>
+<li>Built the kiosk flow: QR sign-in, guest mode, step animations, an idle attract video, auto-tare, boot-time auto-update from GitHub, and a hidden PIN-locked developer menu for calibration and Wi-Fi.</li>
+<li>Designed the ERDs, DFDs, API and circuit diagrams, wrote the IoT security plan, and ran a non-destructive security review of the live web app.</li>
+</ul>
+</div>
+<div class="stats">
+<div class="stat"><b>7</b><span>vital signs measured per check-in</span></div>
+<div class="stat"><b>96.1%</b><span>urgency model accuracy reported in our paper</span></div>
+<div class="stat"><b>4</b><span>user roles: patient, staff, admin, super admin</span></div>
+<div class="stat"><b>2</b><span>field test sites in Cagayan de Oro</span></div>
+<p class="mute" style="grid-column:1/-1;font-size:14px;margin:0">Stack: Raspberry Pi 4B, ESP32, Python, OpenCV, MQTT/TLS, FastAPI, MongoDB, React/Vite, Render. Repo: byte-jlz/MediKiosk_hardware.</p>
+</div>
+</div>
+<div class="gal" data-g="mk" style="grid-column:1/-1"></div>
+<div id="list"></div>
+</div></section>
+
+<style>
+.labs{background:var(--panel)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}.row h3{font-size:19px}.row small{display:block;color:var(--mute);margin-top:6px;font-size:14px}
+@media(max-width:700px){.row{grid-template-columns:1fr;gap:8px}}
+</style>
+<section id="labs" class="labs"><div class="wrap">
+<h2>Security labs</h2>
+<p class="mute" style="margin-top:14px">IoT security and network forensics work, all done on authorized test targets with logged evidence. The screenshots are from my own write-ups.</p>
+<div class="gal" data-g="lab"></div>
+<div id="lablist" style="margin-top:20px"></div>
+</div></section>
+
+<section id="sysadmin"><div class="wrap">
+<h2>System administration and networking</h2>
+<div class="grid" id="sys"></div>
+</div></section>
+
+<style>.wr{background:var(--ink);color:var(--bg)}.wr .proj{background:transparent;border-top-color:var(--red);padding-left:0;padding-right:0}.wr .mute,.wr .proj .stack{color:light-dark(#a3acb3,#4a5258)}</style>
+<section id="writing" class="wr"><div class="wrap">
+<h2>Research, ethics and writing</h2>
+<div class="grid" id="wri"></div>
+</div></section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:36px}
+.sk h3{font-size:18px;padding-bottom:10px;border-bottom:3px solid var(--red);margin-bottom:12px}
+.sk ul{list-style:none;padding:0;margin:0}.sk li{padding:5px 0;border-bottom:1px solid var(--line)}
+</style>
+<section id="skills"><div class="wrap">
+<h2>Skills and tools</h2>
+<div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.tl{margin-top:30px}.tl div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:12px 0;border-left:3px solid var(--ink);padding-left:20px;position:relative}
+.tl div::before{content:"";position:absolute;left:-8px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--red)}
+.tl b{font-family:"Inter Tight",Inter,system-ui,sans-serif}
+@media(max-width:600px){.tl div{grid-template-columns:1fr;gap:2px}}
+</style>
+<section style="background:var(--panel)"><div class="wrap">
+<h2>Recent work timeline</h2>
+<div class="tl" id="tl"></div>
+</div></section>
+
+<style>
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
+.ct a.big{font:700 clamp(22px,3.4vw,36px)/1.2 "Inter Tight",Inter,system-ui,sans-serif;text-decoration-color:var(--red);text-underline-offset:6px;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:14px;color:var(--mute)}
+@media(max-width:760px){.ct{grid-template-columns:1fr}}
+</style>
+<section id="contact"><div class="wrap ct">
+<div><h2>Let's talk</h2><p style="margin-top:16px">Open to internships and entry-level roles in networking, IoT, mobile development and systems. Based in Cagayan de Oro, Philippines.</p></div>
+<div><p><a class="big" href="mailto:plaza.julzchristian@gmail.com">plaza.julzchristian@gmail.com</a></p><p><a class="big" href="https://github.com/byte-jlz">github.com/byte-jlz</a></p></div>
+</div></section>
+<footer><div class="wrap">© 2026 Julz Christian J. Plaza · Cagayan de Oro, Philippines</div></footer>
+
+<script type="text/plain" id="hcode">// Patient Routes
+Route::get('/patients', [PatientController::class, 'index'])->name('patients.index');
+Route::get('/patients/{patient}', [PatientController::class, 'show'])->name('patients.show');
+// Patient Admission Routes
+Route::get('patients/{patient}/admit', [PatientController::class, 'showAdmitForm'])->name('patients.admit');
+Route::post('patients/{patient}/admit', [PatientController::class, 'admit'])->name('patients.admit.store');
+Route::post('patients/{patient}/discharge', [PatientController::class, 'discharge'])->name('patients.discharge.store');
+// Staff Routes
+Route::get('/staff/search', [StaffController::class, 'search'])->name('staff.search');
+Route::resource('staff', StaffController::class);
+// Ward Routes
+Route::get('wards/patients', [WardController::class, 'patients'])->name('wards.patients');
+Route::get('wards/staff/export', [WardController::class, 'exportStaff'])->name('wards.staff.export');
+// Requisition routes
+Route::post('/requisitions/{requisition}/sign', [RequisitionController::class, 'sign'])->name('requisitions.sign');</script>
+<dialog id="lb"><button class="x" aria-label="Close">×</button><img alt=""><p></p></dialog>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=p=>`<article class="proj"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p>${p.x?`<p class="mute">${esc(p.x)}</p>`:''}<div class="stack">${esc(p.s)}</div></article>`;
+const G={
+mk:{h:'Real kiosk screens, captured from the running app',s:[['mk-start','Start screen on the portrait touchscreen'],['mk-welcome','Sign in with QR or continue as guest'],['mk-bmi','Height and weight read from the ToF sensor and load cells'],['mk-finger','SpO2, heart rate and breathing on the finger sensor'],['mk-bp','Blood pressure run, read by the camera'],['mk-temp','Contactless wrist temperature'],['mk-team','From the idle intro video: my role card'],['mk-tree','Server database design I drew for the paper','w']]},
+bg:{h:'Running build, filled with sample sales for this preview',s:[['bg-home','Home: today’s sales and unpaid utang'],['bg-sell','Sell: cash price vs utang price, sukli shown live'],['bg-utang','Who owes the store'],['bg-customer','One customer’s balance and history'],['bg-reminder','Per-customer due-date reminder'],['bg-stock','Stock with low-stock warning'],['bg-reports','Weekly sales report'],['bg-console','Developer web console: users','w'],['bg-audit','Audit trail of sign-ins and account changes','w']]},
+mm:{h:'Running build in guest mode',s:[['mm-welcome','Log in, sign up or ride as a guest'],['mm-garage','My Garage with next service due'],['mm-bike','Maintenance items with km and day countdowns'],['mm-log','Log a service'],['mm-friends','Friends and Nudge need a free account']]},
+mp:{h:'The four mockup screens, made on my own bike photo',s:[['mp-garage','Garage'],['mp-colors','Repaint the fairings'],['mp-parts','Remove or swap parts with a fit warning'],['mp-after','Before and after summary']]},
+net:{h:'The full topology in Packet Tracer',s:[['net-topology','Three branches linked by serial WAN links, with LACP bundles, wireless controllers and role-based SSIDs','w']]},
+sb:{h:'Running build in a browser, with sample pets for this preview',s:[['sb-login','Sign in'],['sb-home','My pets, with edit and delete'],['sb-record','Health history per pet'],['sb-calendar','Reminder calendar'],['sb-account','Account and security settings'],['sb-add','Add a pet with photo upload']]},
+vt:{h:'Running build, with sample records for this preview',s:[['vt-list','Admin: filter violations by program, type, offense and sanction','w'],['vt-create','Admin: record a violation','w'],['vt-student','Student portal: my violation records','w']]},
+atm:{h:'Running build of the Java Swing app',s:[['atm-login','Passcode login','w'],['atm-home','Main menu','w'],['atm-balance','Check balance','w'],['atm-withdraw','Withdraw with preset amounts','w'],['atm-deposit','Deposit','w']]},
+ecu:{h:'My fuel map in the UMA M9 app',s:[['uma-low','Fuel Adjust, 800 to 5,200 RPM'],['uma-mid','Fuel Adjust, 6,200 to 11,000 RPM'],['uma-high','Fuel Adjust, 11,000 to 15,200 RPM']]},
+lab:{h:'Evidence from my write-ups',s:[['lab-nimda','Following the TCP stream of nimda.download.pcap','w'],['lab-file','The exported “worm” is really a PE32+ executable','w'],['lab-sguil','Sguil alerts while isolating a compromised host','w'],['lab-wireshark','HTTP requests in a malware exploit capture','w'],['lab-kibana','Kibana HTTP and DNS dashboards','w'],['lab-snort','Starting a test malicious server for Snort and firewall rules','w']]}
+};
+const gal=k=>{const g=G[k];return `<div class="hd"><small>${esc(g.h)}</small>${g.s.length>2?`<button class="nav" data-d="-1" aria-label="Previous screenshot">‹</button><button class="nav" data-d="1" aria-label="Next screenshot">›</button>`:''}</div><div class="strip" tabindex="0">${g.s.map(([f,c,w])=>`<figure${w?' class="w"':''}><button data-src="img/${f}.jpg" data-cap="${esc(c)}"><img src="img/${f}.jpg" alt="${esc(c)}" loading="lazy"></button><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div>`};
+const projects=[
+{g:'net',t:'Three-branch business network',d:'An enterprise network for a business with three branches: HQ, Ozamis and Cagayan de Oro. Each branch has Admin, Staff (cashier), Guest Wi-Fi and Management VLANs, routed through one router port per site (router-on-a-stick), with DHCP pools on each router.',x:'Branches link over serial WAN connections with static routes. Each site has redundant switch links bundled with LACP EtherChannel, rapid-PVST with a set root bridge, port-security and BPDU Guard on access ports, SSH-only remote management, and a 3504 wireless controller giving each role its own SSID. 64 devices in all.',s:'Cisco Packet Tracer 9 · 2911 routers · 2960 switches · WLC 3504 · VLANs, LACP, RSTP, DHCP, SSH'},
+{g:'bg',t:'Bigasan',d:'A mobile app for a rice store: two prices per kilo (cash and utang), customer debt records with per-customer due-date reminders, a sales report, and Owner and Developer accounts with an audit trail.',x:'Android as an APK, iPhone as a free installable web app.',s:'Expo / React Native · TypeScript · Supabase · Render'},
+{g:'mm',t:'MotoMonitor (KamoteApp)',d:'A motorcycle maintenance tracker for Filipino riders. Optional accounts with guest mode, a Friends system you add by QR code, and a Nudge feature that lets friends send a normal or loud-alarm ping with quick replies.',x:'Kept every feature shippable as a free over-the-air update, with an admin web dashboard auto-deployed from GitHub.',s:'Expo / React Native · Supabase (Auth, RLS, Edge Functions) · Firebase Cloud Messaging · Netlify'},
+{g:'sb',t:'SnuggleBuds',d:'A pet-care app: keep a profile for each pet, log vaccinations, parasite treatments and supplements, and set reminders on a calendar.',x:'Full-stack mobile app. The backend handles sign-up with hashed passwords and JWT, photo uploads to Cloudinary, and scheduled jobs.',s:'Expo / React Native · Zustand · Express · MongoDB · JWT · Cloudinary'},
+{g:'vt',t:'Student Violation Tracker',d:'A discipline records system. Admins record violations with offense level and sanction, and filter them by program, type and status. Students sign in with their student ID to see their own records.',x:'Checks offense counts before saving, and gives each student a separate login.',s:'Laravel · Blade · Tailwind · Breeze auth with a separate student guard'},
+{g:'mp',t:'Moto mod preview',d:'A concept app for previewing paint, finish and part swaps on a photo of your own motorcycle before changing the real thing.',x:'Next step planned: AI segmentation so a color change lands only on the selected part.',s:'UI/UX mockup · segmentation research'},
+{code:1,t:'Wellmeadows Hospital system',d:'A hospital management system for the Wellmeadows case study: patient registration, admission and discharge, ward bed tracking, staff records with qualifications and shift assignments, and ward requisitions that the charge nurse signs.',x:'Database-driven web app. Screenshots coming soon. For now, here is part of the real route file.',s:'Laravel · Blade · Tailwind · relational schema with triggers'},
+{g:'atm',t:'Bratt Bank ATM',d:'An ATM simulator built with object-oriented design: passcode login, balance check, withdrawal with preset amounts, deposit with a receipt, and account details.',s:'Java · Swing · OOP'},
+{g:'ecu',t:'Sniper 155R ECU tuning',d:'Hands-on tuning of my own Yamaha Sniper 155R on a UMA Racing programmable ECU (Alpha-N fueling). Diagnosed a pegged wideband O2 reading as a signal fault before touching AFR targets, and mapped out flat spots and decel issues in the fuel map.',s:'Personal project · UMA Racing M9 app · Alpha-N fuel map (TPS% × RPM) · wideband O2'}
+];
+const CODE=document.getElementById('hcode').textContent;
+document.getElementById('list').innerHTML=projects.map(p=>`<div class="case"><div><h3>${esc(p.t)}</h3><p style="margin-top:12px">${esc(p.d)}</p>${p.x?`<p class="mute">${esc(p.x)}</p>`:''}<div class="stack">${esc(p.s)}</div></div>${p.code?`<div><small class="mute">routes/web.php</small><pre class="code">${esc(CODE)}</pre></div>`:`<div class="gal" data-g="${p.g}"></div>`}</div>`).join('');
+for(const el of document.querySelectorAll('[data-g]'))el.innerHTML=gal(el.dataset.g);
+document.addEventListener('click',e=>{
+  const n=e.target.closest('.nav');
+  if(n){const s=n.closest('.gal').querySelector('.strip');s.scrollBy({left:+n.dataset.d*s.clientWidth*.8,behavior:'smooth'});return}
+  const b=e.target.closest('.strip button');
+  if(b){lb.querySelector('img').src=b.dataset.src;lb.querySelector('img').alt=b.dataset.cap;lb.querySelector('p').textContent=b.dataset.cap;lb.showModal()}
+});
+for(const s of document.querySelectorAll('.strip'))s.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();s.scrollBy({left:(e.key==='ArrowRight'?1:-1)*s.clientWidth*.8,behavior:'smooth'})}});
+const lb=document.getElementById('lb');
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('x'))lb.close()});
+
+const labs=[
+['ESP32 recon and telemetry analysis','Serial boot capture, Nmap and MQTT wildcard subscription against an ESP32 + DHT22 node. Found an anonymous broker with no TLS and wrote hardening steps.','IoT recon'],
+['Node-RED dashboard vulnerability assessment','Mapped the app, tested a login SQL injection bypass, found the telemetry endpoint in DevTools, and enumerated the database with sqlmap. Delivered findings with parameterized-query and hashing fixes.','Web app assessment'],
+['ARP-based MITM and MQTT traffic analysis','Ettercap and tcpdump on a Kali VM. Proved the broker accepted unauthenticated publishes and documented why ARP poisoning was out of reach from my segment.','Network attack analysis'],
+['IoT wireless security and segmentation','Checked client isolation, confirmed WPA2/CCMP, verified the IoT segment could not reach management or the internet, and listed exposed SSH, Node-RED and MQTT services.','Wireless assessment'],
+['Extract an executable from a PCAP','Followed a TCP stream in Wireshark, exported a disguised file over HTTP and identified it as cmd.exe.','Network forensics'],
+['SQL injection forensics, DNS and log analysis','Traced a DVWA SQL injection attack in a capture, dissected DNS query layers, and compared syslog with journald.','Forensics and logs'],
+['NetFlow and multi-source logging','Packet Tracer work on flow records, syslog, AAA accounting and how a SIEM ties them together.','Monitoring'],
+['Live app security review','Non-destructive review of the Medi-Kiosk web app: exposed API docs, missing security headers and HSTS, CORS checks, with a fix list for the team.','Medi-Kiosk'],
+['USB worm incident response','Contained a VBScript shortcut worm from a print-shop USB: confirmed the laptop was clean, rescued files, and used timestamps to trace the infection source.','Real incident']
+];
+document.getElementById('lablist').innerHTML=labs.map(l=>`<div class="row"><h3>${esc(l[0])}<small>${esc(l[2])}</small></h3><p style="margin:0">${esc(l[1])}</p></div>`).join('');
+
+const sys=[
+{t:'Windows Server 2008 R2 + Active Directory',d:'Installed the server in VirtualBox, set a static IP, promoted it to a domain controller with AD DS and DNS, and recorded a verification walkthrough (dcdiag, nslookup, users, firewall).',s:'VirtualBox · AD DS · DNS'},
+{t:'File systems and performance monitoring',d:'Added and partitioned a virtual disk as NTFS and FAT32, hit the 4 GB FAT32 file limit, and measured CPU and memory under load with Performance Monitor.',s:'Disk Management · PerfMon'},
+{t:'Linux administration presentation',d:'Presented a live terminal demo and key takeaways for a team talk: paths, mkdir, cp, mv and exploring the filesystem, then handled the Q&A.',s:'Bash · Canva'},
+{t:'Networking fundamentals',d:'Ethernet frames, ARP, IPv4/IPv6, encapsulation and TTL across routers, studied hands-on in Wireshark and Mininet, plus Nmap scanning.',s:'Wireshark · Mininet · Nmap'},
+{t:'Test environments',d:'Run Kali Linux, Security Onion and CyberOps Workstation VMs, and fix bridged vs NAT networking and USB passthrough when they get stuck.',s:'VirtualBox · Kali · Security Onion'}
+];
+document.getElementById('sys').innerHTML=sys.map(card).join('');
+
+const wri=[
+{t:'Medi-Kiosk research manuscript',d:'Co-wrote the Medi-Kiosk research paper, built a revision matrix answering about 100 reviewer comments, and presented the system design.',s:'Research paper'},
+{t:'IoT Security Plan and Implementation',d:'Security plan for Medi-Kiosk covering encryption, device hardening, access control and authentication, backed by evidence from the manuscript.',s:'Security documentation'},
+{t:'FaceTrack AI ethics case study',d:'Took the role of an AI Governance and Ethics Officer on a facial-recognition attendance system: stakeholders, risks, a governance plan and a stakeholder memo. Decision: temporarily suspend.',s:'Ethics case study · report, slides, video'},
+{t:'Post Office Horizon scandal paper',d:'Applied the Software Engineering Code of Ethics to the Horizon IT scandal, with an evidence matrix and a recommended course of action.',s:'Computing ethics'},
+{t:'Data privacy redesign',d:'Mapped an app\'s data lifecycle against RA 10173 and proposed legal and technical controls.',s:'Data Privacy Act'},
+{t:'sqlmap tool presentation',d:'Explained what sqlmap is for, how it detects and confirms SQL injection, and how to use it legally, with a live demo on a sanctioned test site.',s:'Ethical hacking talk'}
+];
+document.getElementById('wri').innerHTML=wri.map(card).join('');
+
+const sk=[
+['Hardware and IoT',['Raspberry Pi 4B, ESP32','I2C / GPIO debugging, multimeter','MAX30102, MLX90614, VL53L0X, HX711','MQTT (Mosquitto, EMQX, paho)','Arduino C++, Node-RED']],
+['Software',['Python, OpenCV','FastAPI, Express / Node, MongoDB','Laravel / PHP, Blade, SQL','React / Vite, Expo / React Native','Java Swing','Supabase, Firebase, Git / GitHub']],
+['Security',['Kali Linux, Nmap, sqlmap','Wireshark, tcpdump, Ettercap','Security Onion, CyberOps','OWASP IoT, threat reporting','RA 10173 / RA 10175 awareness']],
+['Systems and deploy',['Cisco IOS: VLANs, inter-VLAN routing, LACP, RSTP, DHCP, SSH','Windows Server, Active Directory, DNS','Linux administration, SSH','VirtualBox networking','Render, Netlify','UML / OOAD, ERDs, DFDs']]
+];
+document.getElementById('sk').innerHTML=sk.map(g=>`<div><h3>${esc(g[0])}</h3><ul>${g[1].map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+
+const tl=[
+['Aug 2026','Set up Kali and the ESP32 + DHT22 sensor node; first sysadmin projects.'],
+['Sep 2026','Windows Server and AD/DNS setup; Wireshark and Nmap work; ESP32 MQTT telemetry.'],
+['Oct 2026','IoT recon and SQL injection testing; sqlmap presentation; MotoMonitor Friends and Nudge features; automated BP reading for Medi-Kiosk.'],
+['Nov 2026','Kiosk deployed to the barangay health center; MITM and wireless assessments; Medi-Kiosk approved Nov 28.'],
+['Dec 2026','Linux admin presentation, FaceTrack ethics project, IoT security plan, and kiosk switched to the main branch.']
+];
+document.getElementById('tl').innerHTML=tl.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
+}
+</script>
+</body>
+</html>
