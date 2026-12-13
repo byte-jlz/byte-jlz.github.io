@@ -30,14 +30,14 @@ nav b{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px;margin
 nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-space:nowrap}nav .scroll a{text-decoration:none;padding:10px 0}nav .scroll a:hover{color:var(--red)}
 @media(max-width:700px){nav b{display:none}}
 </style>
-<nav><div class="wrap"><b>Julz Plaza</b><div class="scroll"><a href="#work">Projects</a><a href="#labs">Security labs</a><a href="#sysadmin">Sysadmin</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+<nav><div class="wrap"><b>Julz Christian J. Plaza</b><div class="scroll"><a href="#work">Projects</a><a href="#labs">Security labs</a><a href="#sysadmin">Sysadmin</a><a href="#writing">Writing</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
 
 <style>
 .hero{background:var(--panel);padding:56px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px)}
-.hero .id{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
-.hero .id h1{flex:1 1 300px}
+.hero .id{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.hero .id h1{flex:0 1 auto}
 .hero .me{display:block;flex:none;width:clamp(120px,32vw,160px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
 .hero .role{font-size:clamp(18px,2vw,22px);margin:18px 0 14px;font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}.tags span{border:1px solid var(--ink);padding:4px 12px;border-radius:99px;font-size:14px}
@@ -51,9 +51,9 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 .dot{animation:run 3.2s linear infinite}@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
 </style>
 <header class="hero"><div class="wrap">
-<div>
 <div class="id"><img class="me" src="img/me.jpg" alt="Photo of Julz Christian J. Plaza" width="160" height="160">
 <h1>Julz Christian J. Plaza</h1></div>
+<div>
 <p class="role">IT developer based in Cagayan de Oro, Philippines. I build IoT hardware, ship mobile apps, and test how things break.</p>
 <p class="mute">I like work that crosses layers: wiring a sensor, writing the driver, sending the data over MQTT, and then checking whether someone else could read it on the way. I'm aiming for a career in network engineering, IoT, mobile development or systems architecture.</p>
 <div class="tags"><span>IoT &amp; embedded</span><span>Raspberry Pi / ESP32</span><span>React · FastAPI</span><span>Expo · Supabase</span><span>Kali · Wireshark</span><span>Windows Server</span></div>
