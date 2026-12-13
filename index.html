@@ -36,7 +36,9 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 .hero{background:var(--panel);padding:56px 0 64px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(40px,6vw,64px)}
-.hero .me{display:block;width:clamp(96px,24vw,120px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--line);margin:0 0 20px}
+.hero .id{display:flex;flex-wrap:wrap;align-items:center;gap:20px 28px}
+.hero .id h1{flex:1 1 300px}
+.hero .me{display:block;flex:none;width:clamp(120px,32vw,160px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 1px var(--line)}
 .hero .role{font-size:clamp(18px,2vw,22px);margin:18px 0 14px;font-weight:500}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}.tags span{border:1px solid var(--ink);padding:4px 12px;border-radius:99px;font-size:14px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
@@ -50,8 +52,8 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 </style>
 <header class="hero"><div class="wrap">
 <div>
-<img class="me" src="img/me.jpg" alt="Photo of Julz Christian J. Plaza" width="120" height="120">
-<h1>Julz Christian J. Plaza</h1>
+<div class="id"><img class="me" src="img/me.jpg" alt="Photo of Julz Christian J. Plaza" width="160" height="160">
+<h1>Julz Christian J. Plaza</h1></div>
 <p class="role">IT developer based in Cagayan de Oro, Philippines. I build IoT hardware, ship mobile apps, and test how things break.</p>
 <p class="mute">I like work that crosses layers: wiring a sensor, writing the driver, sending the data over MQTT, and then checking whether someone else could read it on the way. I'm aiming for a career in network engineering, IoT, mobile development or systems architecture.</p>
 <div class="tags"><span>IoT &amp; embedded</span><span>Raspberry Pi / ESP32</span><span>React · FastAPI</span><span>Expo · Supabase</span><span>Kali · Wireshark</span><span>Windows Server</span></div>
