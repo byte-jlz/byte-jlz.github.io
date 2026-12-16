@@ -51,12 +51,61 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 .diagram figcaption a{color:var(--ink);font-weight:500;white-space:nowrap}
 .diagram figcaption a::after{content:" \2192"}
 .diagram figcaption a:hover{color:var(--red)}
+.hero{padding:0 0 64px}
+.cover{position:relative;background:#1b1f23;overflow:hidden;cursor:crosshair;touch-action:pan-y;margin-bottom:48px;min-height:clamp(260px,24vw,340px);display:flex;align-items:center;padding:56px 0}
+.cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cover .layer{position:absolute;inset:0;pointer-events:none;transition:transform .25s ease-out}
+.cover .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(27,31,35,.88) 0%,rgba(27,31,35,.5) 45%,rgba(27,31,35,0) 75%),linear-gradient(180deg,rgba(27,31,35,0) 80%,var(--panel) 100%)}
+.cover .id{position:relative;width:100%;pointer-events:none}
+.cover h1{color:#f2f4f5;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+.cover .me{border-color:#0f1114;box-shadow:0 0 0 2px #3a424a,0 10px 40px rgba(0,0,0,.6)}
+.cover .cw{position:relative;height:100%;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.cover .tools,.cover .arch{position:absolute;left:calc(clamp(16px,4vw,40px) + 188px);display:flex;flex-wrap:wrap}
+.cover .tools{top:14px;gap:8px;right:40%}
+.cover .tools span{font-size:12px;color:#c9ced3;border:1px solid rgba(160,168,176,.45);border-radius:99px;padding:2px 10px;background:rgba(20,23,26,.5)}
+.cover .arch{bottom:22px;align-items:center}
+.cover .arch span{font:600 13px Inter,system-ui,sans-serif;color:#d6dadf;border:1.5px solid rgba(160,168,176,.6);border-radius:7px;padding:5px 12px;background:rgba(20,23,26,.75)}
+.cover .arch span.hot{border-color:var(--red)}
+.cover .arch i{width:30px;border-top:2px dashed var(--red);position:relative}
+.cover .arch i::after{content:"";position:absolute;right:-1px;top:-6px;border:5px solid transparent;border-left:7px solid var(--red)}
+.cover .dev{position:absolute;right:clamp(16px,3vw,48px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:22px}
+.cover .dev svg{display:block;height:auto}
+.cover .term{position:absolute;right:calc(clamp(16px,3vw,48px) + 150px);bottom:12px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#7fcf8c;opacity:.8;line-height:1.5}
+@media(max-width:1600px){.cover .dev .browser,.cover .term{display:none}}
+@media(max-width:1180px){.cover .dev{display:none}.cover .tools{right:16px}}
+@media(max-width:900px){.cover .tools,.cover .arch{display:none}.cover{padding:40px 0}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
 .dot{animation:run 3.2s linear infinite}@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
 </style>
-<header class="hero"><div class="wrap">
-<div class="id"><img class="me" src="img/me.jpg" alt="Photo of Julz Christian J. Plaza" width="160" height="160">
+<header class="hero">
+<div class="cover" id="cover">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="layer" data-depth="10" aria-hidden="true"><div class="dev"><svg class="browser" width="320" viewBox="0 0 360 240" aria-hidden="true">
+        <rect x="1" y="1" width="358" height="238" rx="9" fill="#23282d" stroke="#5c666f" stroke-width="1.5"/>
+        <path d="M10 1h340a9 9 0 0 1 9 9v17H1V10a9 9 0 0 1 9-9z" fill="#2c3238"/>
+        <circle cx="16" cy="14" r="4" fill="#e8251a"/><circle cx="30" cy="14" r="4" fill="#f2b233"/><circle cx="44" cy="14" r="4" fill="#4cc06a"/>
+        <rect x="70" y="8" width="200" height="12" rx="6" fill="#48515a"/>
+        <rect x="16" y="40" width="140" height="10" fill="#9aa3ab"/><rect x="16" y="58" width="220" height="7" fill="#5c666f"/><rect x="16" y="71" width="180" height="7" fill="#5c666f"/>
+        <rect x="16" y="94" width="100" height="70" rx="6" fill="#343b42"/><rect x="128" y="94" width="100" height="70" rx="6" fill="#343b42"/><rect x="240" y="94" width="100" height="70" rx="6" fill="#343b42"/>
+        <rect x="26" y="148" width="50" height="6" fill="#9aa3ab"/><rect x="138" y="148" width="50" height="6" fill="#e8251a"/><rect x="250" y="148" width="50" height="6" fill="#9aa3ab"/>
+        <g fill="#9aa3ab"><rect x="20" y="194" width="14" height="30"/><rect x="42" y="176" width="14" height="48"/><rect x="64" y="202" width="14" height="22"/><rect x="86" y="164" width="14" height="60" fill="#e8251a"/><rect x="108" y="184" width="14" height="40"/><rect x="130" y="172" width="14" height="52"/><rect x="152" y="190" width="14" height="34"/></g>
+        <text x="300" y="222" fill="#e8251a" font-family="Inter,sans-serif" font-weight="700" font-size="20">&lt;/&gt;</text>
+      </svg>
+      <svg width="112" viewBox="0 0 128 292" aria-hidden="true">
+        <rect x="1" y="1" width="126" height="290" rx="18" fill="#17191c" stroke="#9aa3ab" stroke-width="2"/>
+        <rect x="9" y="22" width="110" height="250" rx="8" fill="#23282d"/><rect x="48" y="9" width="32" height="6" rx="3" fill="#9aa3ab"/>
+        <g><rect x="16" y="40" width="96" height="42" rx="6" fill="#343b42"/><circle cx="32" cy="61" r="9" fill="#e8251a"/><rect x="48" y="54" width="50" height="6" fill="#9aa3ab"/><rect x="48" y="65" width="34" height="5" fill="#9aa3ab"/></g>
+        <g><rect x="16" y="92" width="96" height="42" rx="6" fill="#343b42"/><circle cx="32" cy="113" r="9" fill="#9aa3ab"/><rect x="48" y="106" width="50" height="6" fill="#9aa3ab"/><rect x="48" y="117" width="34" height="5" fill="#9aa3ab"/></g>
+        <g><rect x="16" y="144" width="96" height="42" rx="6" fill="#343b42"/><circle cx="32" cy="165" r="9" fill="#9aa3ab"/><rect x="48" y="158" width="50" height="6" fill="#9aa3ab"/><rect x="48" y="169" width="34" height="5" fill="#9aa3ab"/></g>
+        <g><rect x="16" y="196" width="96" height="42" rx="6" fill="#343b42"/><circle cx="32" cy="217" r="9" fill="#9aa3ab"/><rect x="48" y="210" width="50" height="6" fill="#9aa3ab"/><rect x="48" y="221" width="34" height="5" fill="#9aa3ab"/></g>
+        <rect x="20" y="246" width="88" height="20" rx="10" fill="#e8251a"/>
+      </svg></div><div class="term">$ mosquitto_sub -t kiosk/#<br>$ php artisan serve</div></div>
+<div class="shade"></div>
+<div class="layer" data-depth="5" aria-hidden="true"><div class="cw"><div class="tools"><span>Python</span><span>Arduino C++</span><span>React</span><span>Expo</span><span>Supabase</span><span>Laravel</span><span>Kali Linux</span><span>Wireshark</span><span>Cisco IOS</span><span>Packet Tracer</span><span>Git</span></div><div class="arch"><span>Sensors</span><i></i><span>Raspberry Pi</span><i></i><span class="hot">MQTT · TLS</span><i></i><span>FastAPI</span><i></i><span>MongoDB</span><i></i><span>Web + mobile</span></div></div></div>
+<div class="wrap id"><img class="me" src="img/me.jpg" alt="Photo of Julz Christian J. Plaza" width="160" height="160">
 <h1>Julz Christian J. Plaza</h1></div>
+</div>
+<div class="wrap">
 <div>
 <p class="role">IT developer based in Cagayan de Oro, Philippines. I build IoT hardware, ship mobile apps, and test how things break.</p>
 <p class="mute">I like work that crosses layers: wiring a sensor, writing the driver, sending the data over MQTT, and then checking whether someone else could read it on the way. I'm aiming for a career in network engineering, IoT, mobile development or systems architecture.</p>
@@ -299,6 +348,81 @@ const tl=[
 ['Dec 2026','Linux admin presentation, FaceTrack ethics project, IoT security plan, and kiosk switched to the main branch.']
 ];
 document.getElementById('tl').innerHTML=tl.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('');
+}
+</script>
+<script>
+{
+const cover=document.getElementById('cover'),cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,traces=[],pads=[],chips=[],pulses=[],mx=-999,my=-999,tx=-999,ty=-999,active=false,last=0;
+const G=24,R=150;
+function rand(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function build(){
+  const r=rand(11);traces=[];pads=[];chips=[];
+  const n=Math.round(W*H/2600);
+  for(let i=0;i<n;i++){
+    let x=Math.floor(r()*W/G)*G,y=Math.floor(r()*H/G)*G;const pts=[[x,y]];
+    const k=2+Math.floor(r()*3);
+    for(let j=0;j<k;j++){const d=[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1]][Math.floor(r()*6)],L=G*(1+Math.floor(r()*3));x+=d[0]*L;y+=d[1]*L;pts.push([x,y])}
+    let len=0;const seg=[];for(let j=1;j<pts.length;j++){const l=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);seg.push(l);len+=l}
+    traces.push({pts,seg,len,hot:r()<.09,glow:0});
+  }
+  chips=[{x:24,y:H*.12,w:150,h:70,t:'ESP32'},{x:40,y:H*.62,w:140,h:64,t:'Pi 4B'}];
+}
+function size(){
+  const b=cover.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=b.width;H=b.height;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);build();draw(0);
+}
+function near(t){
+  let d=1e9;for(const p of t.pts){const v=Math.hypot(p[0]-mx,p[1]-my);if(v<d)d=v}
+  for(let j=1;j<t.pts.length;j++){const a=t.pts[j-1],b=t.pts[j];const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];const v=Math.hypot(m[0]-mx,m[1]-my);if(v<d)d=v}
+  return d;
+}
+function at(t,s){let x=s;for(let j=0;j<t.seg.length;j++){if(x<=t.seg[j]){const a=t.pts[j],b=t.pts[j+1],f=x/t.seg[j];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]}x-=t.seg[j]}return t.pts[t.pts.length-1]}
+function draw(dt){
+  ctx.fillStyle='#1b1f23';ctx.fillRect(0,0,W,H);
+  if(active){const g=ctx.createRadialGradient(mx,my,0,mx,my,R*1.3);g.addColorStop(0,'rgba(232,37,26,.14)');g.addColorStop(1,'rgba(232,37,26,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H)}
+  ctx.lineCap='round';ctx.lineJoin='round';
+  for(const t of traces){
+    const target=active?Math.max(0,1-near(t)/R):0;
+    t.glow+= (target-t.glow)*(reduce?1:Math.min(1,dt*.012));
+    const base=t.hot?.5:.32,gl=t.glow;
+    ctx.strokeStyle=gl>.02?`rgba(${Math.round(92+(232-92)*gl)},${Math.round(102-(102-37)*gl)},${Math.round(111-(111-26)*gl)},${base+gl*.6})`:(t.hot?'rgba(232,37,26,.5)':'rgba(92,102,111,.32)');
+    ctx.lineWidth=(t.hot?1.8:1.3)+gl*1.4;
+    if(gl>.3){ctx.shadowColor='rgba(232,37,26,.8)';ctx.shadowBlur=10*gl}else ctx.shadowBlur=0;
+    ctx.beginPath();ctx.moveTo(...t.pts[0]);for(let j=1;j<t.pts.length;j++)ctx.lineTo(...t.pts[j]);ctx.stroke();
+    ctx.shadowBlur=0;
+    ctx.fillStyle=ctx.strokeStyle;
+    for(const p of [t.pts[0],t.pts[t.pts.length-1]]){ctx.beginPath();ctx.arc(p[0],p[1],3+gl*2,0,7);ctx.fill()}
+    if(!reduce&&gl>.45&&Math.random()<.04*gl&&pulses.length<60)pulses.push({t,s:0,v:.18+Math.random()*.2});
+  }
+  for(let i=pulses.length-1;i>=0;i--){const p=pulses[i];p.s+=p.v*dt;if(p.s>p.t.len){pulses.splice(i,1);continue}
+    const [x,y]=at(p.t,p.s);ctx.fillStyle='#ffd2cc';ctx.shadowColor='#e8251a';ctx.shadowBlur=12;ctx.beginPath();ctx.arc(x,y,2.6,0,7);ctx.fill();ctx.shadowBlur=0}
+  for(const c of chips){
+    const gl=active?Math.max(0,1-Math.hypot(c.x+c.w/2-mx,c.y+c.h/2-my)/(R*1.2)):0;
+    ctx.fillStyle='#262b30';ctx.beginPath();ctx.roundRect(c.x,c.y,c.w,c.h,4);ctx.fill();
+    ctx.strokeStyle=gl>.05?`rgba(232,37,26,${.5+gl*.5})`:'rgba(92,102,111,.9)';ctx.lineWidth=1.4;ctx.stroke();
+    ctx.fillStyle=`rgba(158,166,173,${.55+gl*.4})`;
+    for(let j=0;j<Math.floor((c.w-12)/12);j++){ctx.fillRect(c.x+8+j*12,c.y-7,5,7);ctx.fillRect(c.x+8+j*12,c.y+c.h,5,7)}
+    ctx.font='600 13px Inter,system-ui,sans-serif';ctx.fillStyle=`rgba(200,206,211,${.7+gl*.3})`;ctx.fillText(c.t,c.x+10,c.y+c.h/2+5);
+  }
+}
+let raf=0,visible=true;
+function loop(t){const dt=Math.min(50,t-(last||t));last=t;
+  if(active){mx+=(tx-mx)*.35;my+=(ty-my)*.35}
+  draw(dt);
+  const settled=!active&&!pulses.length&&traces.every(x=>x.glow<.01);
+  raf=(visible&&!settled)?requestAnimationFrame(loop):0;}
+function kick(){if(!raf&&visible){last=0;raf=requestAnimationFrame(loop)}}
+const layers=[...document.querySelectorAll('.layer')];
+function move(e){const b=cover.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;if(!active){mx=tx;my=ty}active=true;
+  if(!reduce){const nx=tx/W-.5,ny=ty/H-.5;for(const l of layers){const d=+l.dataset.depth;l.style.transform=`translate(${-nx*d}px,${-ny*d}px)`}}
+  kick()}
+function leave(){active=false;for(const l of layers)l.style.transform='';kick()}
+cover.addEventListener('pointermove',move);cover.addEventListener('pointerdown',move);
+cover.addEventListener('pointerleave',leave);cover.addEventListener('pointercancel',leave);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(cover);
+const ro=new ResizeObserver(size);ro.observe(cover);
 }
 </script>
 </body>
