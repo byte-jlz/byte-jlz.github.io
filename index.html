@@ -55,7 +55,7 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 .cover{position:relative;background:#1b1f23;overflow:hidden;cursor:crosshair;touch-action:pan-y;margin-bottom:48px;min-height:clamp(260px,24vw,340px);display:flex;align-items:center;padding:56px 0}
 .cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cover .layer{position:absolute;inset:0;pointer-events:none;transition:transform .25s ease-out}
-.cover .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(27,31,35,.88) 0%,rgba(27,31,35,.5) 45%,rgba(27,31,35,0) 75%),linear-gradient(180deg,rgba(27,31,35,0) 80%,var(--panel) 100%)}
+.cover .shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(27,31,35,0) 78%,var(--panel) 100%),linear-gradient(90deg,rgba(27,31,35,.88) 0%,rgba(27,31,35,.5) 45%,rgba(27,31,35,0) 75%)}
 .cover .id{position:relative;width:100%;pointer-events:none}
 .cover h1{color:#f2f4f5;text-shadow:0 4px 30px rgba(0,0,0,.8)}
 .cover .me{border-color:#0f1114;box-shadow:0 0 0 2px #3a424a,0 10px 40px rgba(0,0,0,.6)}
@@ -70,8 +70,7 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 .cover .arch i::after{content:"";position:absolute;right:-1px;top:-6px;border:5px solid transparent;border-left:7px solid var(--red)}
 .cover .dev{position:absolute;right:clamp(16px,3vw,48px);top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:22px}
 .cover .dev svg{display:block;height:auto}
-.cover .term{position:absolute;right:calc(clamp(16px,3vw,48px) + 150px);bottom:12px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#7fcf8c;opacity:.8;line-height:1.5}
-@media(max-width:1600px){.cover .dev .browser,.cover .term{display:none}}
+.cover .term{position:absolute;right:calc(clamp(16px,3vw,48px) + 134px);bottom:12px;font:12px ui-monospace,Menlo,Consolas,monospace;color:#7fcf8c;opacity:.8;line-height:1.5}
 @media(max-width:1180px){.cover .dev{display:none}.cover .tools{right:16px}}
 @media(max-width:900px){.cover .tools,.cover .arch{display:none}.cover{padding:40px 0}}
 @media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
@@ -80,7 +79,7 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
 <header class="hero">
 <div class="cover" id="cover">
 <canvas id="cv" aria-hidden="true"></canvas>
-<div class="layer" data-depth="10" aria-hidden="true"><div class="dev"><svg class="browser" width="320" viewBox="0 0 360 240" aria-hidden="true">
+<div class="layer" data-depth="10" aria-hidden="true"><div class="dev"><svg class="browser" width="320" viewBox="0 0 360 240" style="width:var(--bw,320px)" aria-hidden="true">
         <rect x="1" y="1" width="358" height="238" rx="9" fill="#23282d" stroke="#5c666f" stroke-width="1.5"/>
         <path d="M10 1h340a9 9 0 0 1 9 9v17H1V10a9 9 0 0 1 9-9z" fill="#2c3238"/>
         <circle cx="16" cy="14" r="4" fill="#e8251a"/><circle cx="30" cy="14" r="4" fill="#f2b233"/><circle cx="44" cy="14" r="4" fill="#4cc06a"/>
@@ -91,7 +90,7 @@ nav .scroll{display:flex;gap:18px;font-size:15px}nav .scroll a{flex:none;white-s
         <g fill="#9aa3ab"><rect x="20" y="194" width="14" height="30"/><rect x="42" y="176" width="14" height="48"/><rect x="64" y="202" width="14" height="22"/><rect x="86" y="164" width="14" height="60" fill="#e8251a"/><rect x="108" y="184" width="14" height="40"/><rect x="130" y="172" width="14" height="52"/><rect x="152" y="190" width="14" height="34"/></g>
         <text x="300" y="222" fill="#e8251a" font-family="Inter,sans-serif" font-weight="700" font-size="20">&lt;/&gt;</text>
       </svg>
-      <svg width="112" viewBox="0 0 128 292" aria-hidden="true">
+      <svg class="phone" width="112" viewBox="0 0 128 292" aria-hidden="true">
         <rect x="1" y="1" width="126" height="290" rx="18" fill="#17191c" stroke="#9aa3ab" stroke-width="2"/>
         <rect x="9" y="22" width="110" height="250" rx="8" fill="#23282d"/><rect x="48" y="9" width="32" height="6" rx="3" fill="#9aa3ab"/>
         <g><rect x="16" y="40" width="96" height="42" rx="6" fill="#343b42"/><circle cx="32" cy="61" r="9" fill="#e8251a"/><rect x="48" y="54" width="50" height="6" fill="#9aa3ab"/><rect x="48" y="65" width="34" height="5" fill="#9aa3ab"/></g>
@@ -422,7 +421,19 @@ function leave(){active=false;for(const l of layers)l.style.transform='';kick()}
 cover.addEventListener('pointermove',move);cover.addEventListener('pointerdown',move);
 cover.addEventListener('pointerleave',leave);cover.addEventListener('pointercancel',leave);
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)kick()}).observe(cover);
-const ro=new ResizeObserver(size);ro.observe(cover);
+
+const dev=cover.querySelector('.dev'),br=cover.querySelector('.browser'),ph=cover.querySelector('.phone'),term=cover.querySelector('.term'),h1=cover.querySelector('h1');
+function fit(){
+  if(!dev||getComputedStyle(dev).display==='none')return;
+  br.style.display='';
+  const name=h1.getBoundingClientRect().right,phone=ph.getBoundingClientRect().left;
+  const room=phone-22-name-36, w=Math.min(320,room);
+  const show=w>=150;
+  br.style.display=show?'':'none';term.style.display=show&&w>=240?'':'none';
+  if(show)cover.style.setProperty('--bw',w+'px');
+}
+const ro=new ResizeObserver(()=>{size();fit()});ro.observe(cover);
+if(document.fonts)document.fonts.ready.then(fit);
 }
 </script>
 </body>
